@@ -1,4 +1,4 @@
-public abstract class Room{
+public abstract class Room implements Reservable{
     private int roomNumber;
     private String roomType;
     private int capacity;
@@ -57,8 +57,16 @@ public abstract class Room{
     public String Description(){
         System.out.println("Breakfast");
     }
-    
-    
-    }
 
+    @Override
+    public void reserve(){
+       this.status = "Reserved";
+    }
+    
+    @Override
+    public void checkOut(){
+       this.status = "Vacant";
+       this.guestName = "";
+    }
+    
 }
