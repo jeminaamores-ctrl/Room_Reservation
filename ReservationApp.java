@@ -27,7 +27,9 @@ public ReservationApp{
         switch (choice) {
             
 
-        }  while()  
+        }  while(choice != 3)  
+
+        input.close();
 
         
 
