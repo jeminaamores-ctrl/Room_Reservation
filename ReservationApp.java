@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class ReservationApp {
@@ -24,8 +23,7 @@ public class ReservationApp {
             System.out.println("1. View Rooms");
             System.out.println("2. Reserve Room");
             System.out.println("3. Exit");
-            System.out.print("Enter your choice: ");
-
+            System.out.print("Enter choice: ");
             choice = input.nextInt();
             input.nextLine();
 
@@ -67,13 +65,10 @@ public class ReservationApp {
                     }
 
                     // Validate room status
-                    if (selectedRoom.getStatus().equalsIgnoreCase("Reserved")) {
+                    if (selectedRoom.getStatus().equals("Reserved")) {
                         System.out.println("This room is already reserved.");
                         break;
                     }
-
-                    System.out.println("\nSelected Room: "
-                            + selectedRoom.getRoomNumber());
 
                     // Guest Information
                     System.out.print("Enter Guest Name: ");
@@ -89,13 +84,8 @@ public class ReservationApp {
                     int guests = input.nextInt();
 
                     // Validate guest count
-                    if (guests <= 0) {
-                        System.out.println("Number of guests must be greater than zero.");
-                        break;
-                    }
-
-                    if (guests > selectedRoom.getCapacity()) {
-                        System.out.println("Guest count exceeds room capacity.");
+                    if (guests <= 0 || guests > selectedRoom.getCapacity()) {
+                        System.out.println("Invalid number of guests.");
                         break;
                     }
 
@@ -105,15 +95,15 @@ public class ReservationApp {
 
                     // Validate number of nights
                     if (nights <= 0) {
-                        System.out.println("Number of nights must be greater than zero.");
+                        System.out.println("Number of nights must be at least 1.");
                         break;
                     }
 
                     // Display Guest Information
                     System.out.println("\n===== GUEST INFORMATION =====");
-                    System.out.println("Guest: " + guestName);
-                    System.out.println("Guests: " + guests);
-                    System.out.println("Nights: " + nights);
+                    System.out.println("Guest Name: " + guestName);
+                    System.out.println("Number of Guests: " + guests);
+                    System.out.println("Number of Nights: " + nights);
 
                     // Basic Reservation
                     selectedRoom.setGuestName(guestName);
@@ -121,22 +111,29 @@ public class ReservationApp {
                     Reservable reservation = selectedRoom;
                     reservation.reserve();
 
-                    System.out.println("\nReservation successful!");
-                    System.out.println("Room Number: "
-                            + selectedRoom.getRoomNumber());
+                    // Calculate total cost
+                    double totalCost = selectedRoom.computeCost(nights);
+
+                    // Reservation summary
+                    System.out.println("\n===== RESERVATION SUMMARY =====");
                     System.out.println("Guest Name: " + guestName);
-                    System.out.println("Room Status: "
-                            + selectedRoom.getStatus());
+                    System.out.println("Room Number: " + selectedRoom.getRoomNumber());
+                    System.out.println("Room Type: " + selectedRoom.getRoomType());
+                    System.out.println("Number of Guests: " + guests);
+                    System.out.println("Number of Nights: " + nights);
+                    System.out.printf("Total Cost: %.2f%n", totalCost);
+                    System.out.println("Status: " + selectedRoom.getStatus());
+                    System.out.println("Reservation successful!");
 
                     break;
 
                 // EXIT
                 case 3:
-                    System.out.println("\nThank you for using the system!");
+                    System.out.println("Thank you for using the system!");
                     break;
 
                 default:
-                    System.out.println("\nInvalid choice. Please try again.");
+                    System.out.println("Invalid choice. Please choose 1 to 3.");
             }
 
         } while (choice != 3);
