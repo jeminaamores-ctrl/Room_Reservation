@@ -7,7 +7,8 @@ public abstract class Room implements Reservable{
     private String guestName;
     int fee = 200;
 
-    public Room(int roomNumber, String roomType, int capacity, double nightlyRate, String status, String guestName){
+    public Room(int roomNumber, String roomType, int capacity, double nightlyRate, String status
+    ){
         this.roomNumber = roomNumber;
         this.roomType = roomType;
         this.capacity = capacity;
@@ -55,7 +56,7 @@ public abstract class Room implements Reservable{
     public abstract double computeCost(int nights);
 
     public String Description(){
-        System.out.println("Breakfast");
+       return "Breakfast";
     }
 
     @Override
