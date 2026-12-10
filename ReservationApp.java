@@ -57,6 +57,27 @@ public ReservationApp{
                                            selectedRoom.getRoomNumber());
                     }
                     break;
+                    if (selectedRoom == null) {
+                        System.out.println("Room not found.");
+                        break;
+                    }
+
+                    System.out.print("Enter Guest Name: ");
+                    String guestName = input.nextLine();
+
+                    System.out.print("Enter Number of Guests: ");
+                    int guests = input.nextInt();
+
+                    System.out.print("Enter Number of Nights: ");
+                    int nights = input.nextInt();
+
+                    System.out.println("\nGuest Information Added!");
+                    System.out.println("Guest: " + guestName);
+                    System.out.println("Guests: " + guests);
+                    System.out.println("Nights: " + nights);
+
+                    break;
+
 
                 case 3:
                     System.out.println("Thank you for using the system!");
