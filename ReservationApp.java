@@ -38,7 +38,24 @@ public ReservationApp{
                     break;
 
                 case 2:
-                    System.out.println("Reservation feature coming soon.");
+                    System.out.print("\nEnter Room Number: ");
+                    int roomNumber = input.nextInt();
+
+                    Room selectedRoom = null;
+
+                    for (Room r : rooms) {
+                        if (r.getRoomNumber() == roomNumber) {
+                            selectedRoom = r;
+                            break;
+                        }
+                    }
+
+                    if (selectedRoom == null) {
+                        System.out.println("Room not found.");
+                    } else {
+                        System.out.println("Selected Room: " +
+                                           selectedRoom.getRoomNumber());
+                    }
                     break;
 
                 case 3:
