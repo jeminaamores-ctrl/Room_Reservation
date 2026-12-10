@@ -31,6 +31,7 @@ public class ReservationApp {
 
             switch (choice) {
 
+                // VIEW ROOMS
                 case 1:
                     System.out.println("\n===== AVAILABLE ROOMS =====");
 
@@ -43,6 +44,7 @@ public class ReservationApp {
                     }
                     break;
 
+                // RESERVE ROOM
                 case 2:
                     System.out.print("\nEnter Room Number: ");
                     int roomNumber = input.nextInt();
@@ -58,8 +60,15 @@ public class ReservationApp {
                         }
                     }
 
+                    // Validate room number
                     if (selectedRoom == null) {
                         System.out.println("Room not found.");
+                        break;
+                    }
+
+                    // Validate room status
+                    if (selectedRoom.getStatus().equalsIgnoreCase("Reserved")) {
+                        System.out.println("This room is already reserved.");
                         break;
                     }
 
@@ -70,19 +79,43 @@ public class ReservationApp {
                     System.out.print("Enter Guest Name: ");
                     String guestName = input.nextLine();
 
+                    // Validate guest name
+                    if (guestName.trim().isEmpty()) {
+                        System.out.println("Guest name cannot be empty.");
+                        break;
+                    }
+
                     System.out.print("Enter Number of Guests: ");
                     int guests = input.nextInt();
+
+                    // Validate guest count
+                    if (guests <= 0) {
+                        System.out.println("Number of guests must be greater than zero.");
+                        break;
+                    }
+
+                    if (guests > selectedRoom.getCapacity()) {
+                        System.out.println("Guest count exceeds room capacity.");
+                        break;
+                    }
 
                     System.out.print("Enter Number of Nights: ");
                     int nights = input.nextInt();
                     input.nextLine();
 
+                    // Validate number of nights
+                    if (nights <= 0) {
+                        System.out.println("Number of nights must be greater than zero.");
+                        break;
+                    }
+
+                    // Display Guest Information
                     System.out.println("\n===== GUEST INFORMATION =====");
                     System.out.println("Guest: " + guestName);
                     System.out.println("Guests: " + guests);
                     System.out.println("Nights: " + nights);
 
-                    // Added Basic Reservation
+                    // Basic Reservation
                     selectedRoom.setGuestName(guestName);
 
                     Reservable reservation = selectedRoom;
@@ -97,6 +130,7 @@ public class ReservationApp {
 
                     break;
 
+                // EXIT
                 case 3:
                     System.out.println("\nThank you for using the system!");
                     break;
