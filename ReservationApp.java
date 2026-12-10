@@ -6,7 +6,7 @@ public class ReservationApp {
 
         Scanner input = new Scanner(System.in);
 
-        // Preloaded rooms
+        // Preloaded Rooms
         Room[] rooms = {
             new StandardRoom(101, "Standard", 2, 1000.00, "Vacant"),
             new StandardRoom(102, "Standard", 4, 1000.00, "Vacant"),
@@ -24,7 +24,8 @@ public class ReservationApp {
             System.out.println("1. View Rooms");
             System.out.println("2. Reserve Room");
             System.out.println("3. Exit");
-            System.out.print("Enter choice: ");
+            System.out.print("Enter your choice: ");
+
             choice = input.nextInt();
             input.nextLine();
 
@@ -37,7 +38,7 @@ public class ReservationApp {
                         System.out.println("\nRoom Number: " + r.getRoomNumber());
                         System.out.println("Room Type: " + r.getRoomType());
                         System.out.println("Capacity: " + r.getCapacity());
-                        System.out.println("Rate: " + r.getNightlyRate());
+                        System.out.println("Rate per Night: " + r.getNightlyRate());
                         System.out.println("Status: " + r.getStatus());
                     }
                     break;
@@ -49,6 +50,7 @@ public class ReservationApp {
 
                     Room selectedRoom = null;
 
+                    // Find selected room
                     for (Room r : rooms) {
                         if (r.getRoomNumber() == roomNumber) {
                             selectedRoom = r;
@@ -61,10 +63,10 @@ public class ReservationApp {
                         break;
                     }
 
-                    System.out.println("Selected Room: " +
-                                       selectedRoom.getRoomNumber());
+                    System.out.println("\nSelected Room: "
+                            + selectedRoom.getRoomNumber());
 
-                    // Added Guest Information
+                    // Guest Information
                     System.out.print("Enter Guest Name: ");
                     String guestName = input.nextLine();
 
@@ -80,14 +82,27 @@ public class ReservationApp {
                     System.out.println("Guests: " + guests);
                     System.out.println("Nights: " + nights);
 
+                    // Added Basic Reservation
+                    selectedRoom.setGuestName(guestName);
+
+                    Reservable reservation = selectedRoom;
+                    reservation.reserve();
+
+                    System.out.println("\nReservation successful!");
+                    System.out.println("Room Number: "
+                            + selectedRoom.getRoomNumber());
+                    System.out.println("Guest Name: " + guestName);
+                    System.out.println("Room Status: "
+                            + selectedRoom.getStatus());
+
                     break;
 
                 case 3:
-                    System.out.println("Thank you for using the system!");
+                    System.out.println("\nThank you for using the system!");
                     break;
 
                 default:
-                    System.out.println("Invalid choice.");
+                    System.out.println("\nInvalid choice. Please try again.");
             }
 
         } while (choice != 3);
