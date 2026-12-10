@@ -25,6 +25,29 @@ public ReservationApp{
         input.nextLine();
 
         switch (choice) {
+            case 1:
+                    System.out.println("\n===== AVAILABLE ROOMS =====");
+
+                    for (Room r : rooms) {
+                        System.out.println("\nRoom Number: " + r.getRoomNumber());
+                        System.out.println("Room Type: " + r.getRoomType());
+                        System.out.println("Capacity: " + r.getCapacity());
+                        System.out.println("Rate: " + r.getNightlyRate());
+                        System.out.println("Status: " + r.getStatus());
+                    }
+                    break;
+
+                case 2:
+                    System.out.println("Reservation feature coming soon.");
+                    break;
+
+                case 3:
+                    System.out.println("Thank you for using the system!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
             
 
         }  while(choice != 3)  
